@@ -22,3 +22,24 @@ Always keep three concerns cleanly separated:
 - Use **Conventional Commits** (`docs(...):`, `feat(...):`, `chore(...):`, `refactor(...):`) with atomic, well-scoped commits.
 - Indicate agent provenance in commits (e.g., `Provenance: Antigravity` and `Co-authored-by: ...`) and reference the relevant Linear issue (`Refs: VAN-XX`).
 - Work on feature branches and open pull requests rather than pushing directly to `main`.
+
+## 5. User-Facing vs. Internal Surface Boundary (Zero Internal Leakage)
+Strictly separate **User-Facing Surfaces** from **Internal Surfaces**:
+- **User-Facing Surfaces:** `*.html` (e.g., `configure.html`), `SKILL.md` files, `presets.json`, compiled `systemRole` outputs, and user-facing `README.md` / guides.
+- **Internal Surfaces:** `<case-study>/docs/adrs/*`, `<case-study>/docs/references/*`, `<case-study>/workspace/*`, `AGENTS.md`, `scripts/*`, `.github/*`, and Linear issues.
+
+### Authoring Rules (Non-Negotiable)
+- Never leak internal process artifacts into any User-Facing Surface — including visible UI copy, tooltips, HTML/JS/CSS comments, JSON keys or values, skill instructions, or compiled system prompts.
+- **Forbidden in User-Facing Surfaces:**
+  - ADR numbers or links (`ADR 001`, `ADRs 001–015`, `docs/adrs/`).
+  - Issue-tracker IDs (`VAN-XX`, `P-VAN-XX`) or internal governance/workspace references (`AGENTS.md`, `docs/references/`, `workspace/`, `file://` local paths).
+  - Case-study IDs (`ff-5.8`) and source-preset migration/pruning history in end-user deliverables (`*.html`, `SKILL.md`, `presets.json`, compiled prompts) — e.g., mentioning SillyTavern internals, dropped features, pruning rationale, or why a feature was removed/adapted. *(Note: the root `README.md` may describe the repository's high-level purpose of converting SillyTavern presets, but must still omit ADRs, ticket IDs, and internal pruning logs.)*
+  - Internal metadata keys in `presets.json` (e.g., `sourceCaseStudy`, `adrRefs`, `prunedFrom`).
+- Describe every user-facing feature strictly in terms of **what it does for the end user today**, never how or why it was pruned or migrated during development.
+
+### Enforcement Model (PR-Only — No Dev-Agent Self-Audit Loops)
+- Routine boundary enforcement runs **externally on Pull Requests only** so interactive development agents do not burn primary quota or stall on self-audit loops:
+  1. **Layer 1 (Deterministic CI Gate):** `.github/workflows/audit-boundaries.yml` runs `scripts/audit-boundaries.mjs` on PRs touching user-facing files (forbidden-token scan + strict `presets.json` schema validation).
+  2. **Layer 2 (Semantic PR Review):** GitHub Copilot Code Review reads `.github/instructions/user-facing-boundary.instructions.md` (and `.github/copilot-instructions.md`) to catch paraphrased internal/migration leaks that deterministic checks miss.
+- **Dev agents MUST follow the authoring rules above as they write**, and MUST **not** run routine self-audit playbooks or redundant audit checks before commits unless explicitly asked to debug a failing PR check.
+
