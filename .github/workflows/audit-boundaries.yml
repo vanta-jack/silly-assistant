@@ -1,0 +1,31 @@
+name: Boundary Audit (Layer 1)
+
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - '**/SKILL.md'
+      - '**/presets.json'
+      - 'README.md'
+      - 'scripts/audit-boundaries.mjs'
+      - '.github/workflows/audit-boundaries.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-user-facing-boundaries:
+    name: Check user-facing files for internal leakage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run deterministic boundary audit
+        run: node scripts/audit-boundaries.mjs
