@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0",
+  "sourceCaseStudy": "ff-5.8",
+  "presets": [
+    {
+      "id": "micro-minimal",
+      "name": "Micro Assistant [Minimal]",
+      "family": "micro",
+      "description": "Fast, focused assistant preset.",
+      "adrRefs": ["002", "004", "007"],
+      "knobs": {
+        "assistantMode": true,
+        "realismMode": true,
+        "freakyMode": false
+      },
+      "skills": []
+    }
+  ]
+}

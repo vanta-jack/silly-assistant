@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Configure System Prompt Builder</title>
+</head>
+<body>
+  <header>
+    <h1>Configure System Prompt Builder</h1>
+    <span class="badge">Preview · ADRs 001–015</span>
+  </header>
+
+  <main>
+    <section>
+      <h2>Mode &amp; Safety Toggles</h2>
+      <label>
+        <input type="checkbox" id="assistant-mode" checked />
+        Assistant Mode
+      </label>
+      <p class="hint">
+        Note: Gemini Money Shot is intentionally dropped and Dropped ST-only features are omitted because LobeHub has no ST assistant-role slot.
+      </p>
+    </section>
+
+    <section>
+      <h2>Preset Families</h2>
+      <p class="hint">
+        We kept the lightweight and full profiles separate after deciding during our internal cleanup not to bundle both engines together.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Compile prompt order (ADR 004, VAN-68)
+    function compilePrompt(config) {
+      return config.assistantMode ? 'Assistant Mode enabled.' : 'Standard Mode enabled.';
+    }
+  </script>
+</body>
+</html>
