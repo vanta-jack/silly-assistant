@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "0.2.0",
+  "presets": [
+    {
+      "id": "micro-minimal",
+      "name": "Micro Assistant [Minimal]",
+      "family": "micro",
+      "description": "Lean Micro Telewire core with Assistant Mode ON, Realism intensity, Anti-Parrot, Cinematic Realism, and Banned Word List.",
+      "knobs": {
+        "assistantMode": true,
+        "intensity": "realism",
+        "proseStyle": "cinematic",
+        "autonomy": "anti_parrot",
+        "outputLength": false,
+        "bannedWords": true,
+        "realisticNpcs": true,
+        "voice": false,
+        "pov": "off",
+        "combat": false,
+        "antiOmniscient": false,
+        "cot": "off",
+        "jailbreaks": {
+          "icebreaker": false,
+          "postHistory": false,
+          "geminiChad": false,
+          "geminiNsfw": false
+        }
+      },
+      "skills": {
+        "hqNpcGenesis": false,
+        "psychologyVadInstincts": false
+      }
+    },
+    {
+      "id": "micro-slow-burn",
+      "name": "Micro Assistant [Slow Burn]",
+      "family": "micro",
+      "description": "Standalone Micro Telewire preset with Assistant Mode ON, Realism intensity, Voice, Anti-Omniscient, MICRO CoT FAST, and HQ NPC Genesis routing.",
+      "knobs": {
+        "assistantMode": true,
+        "intensity": "realism",
+        "proseStyle": "cinematic",
+        "autonomy": "anti_parrot",
+        "outputLength": true,
+        "bannedWords": true,
+        "realisticNpcs": true,
+        "voice": true,
+        "pov": "off",
+        "combat": false,
+        "antiOmniscient": true,
+        "cot": "micro_fast",
+        "jailbreaks": {
+          "icebreaker": false,
+          "postHistory": false,
+          "geminiChad": false,
+          "geminiNsfw": false
+        }
+      },
+      "skills": {
+        "hqNpcGenesis": true,
+        "psychologyVadInstincts": false
+      }
+    },
+    {
+      "id": "micro-freaky",
+      "name": "Micro Assistant [Freaky]",
+      "family": "micro",
+      "description": "Standalone Micro Telewire preset with Assistant Mode ON, Freaky intensity, Story Mode, Voice, MICRO CoT FAST, and HQ NPC Genesis routing.",
+      "knobs": {
+        "assistantMode": true,
+        "intensity": "freaky",
+        "proseStyle": "story",
+        "autonomy": "anti_parrot",
+        "outputLength": true,
+        "bannedWords": true,
+        "realisticNpcs": true,
+        "voice": true,
+        "pov": "off",
+        "combat": false,
+        "antiOmniscient": false,
+        "cot": "micro_fast",
+        "jailbreaks": {
+          "icebreaker": false,
+          "postHistory": false,
+          "geminiChad": false,
+          "geminiNsfw": false
+        }
+      },
+      "skills": {
+        "hqNpcGenesis": true,
+        "psychologyVadInstincts": false
+      }
+    },
+    {
+      "id": "complete-slow-burn",
+      "name": "Complete Assistant [Slow Burn]",
+      "family": "complete",
+      "description": "Full Complete preset with Assistant Mode ON, Realism intensity, Cinematic Realism, Voice 2.0, Anti-Omniscient, BOLT CoT, and HQ NPC Genesis routing.",
+      "knobs": {
+        "assistantMode": true,
+        "intensity": "realism",
+        "proseStyle": "cinematic",
+        "autonomy": "anti_parrot",
+        "outputLength": true,
+        "bannedWords": true,
+        "realisticNpcs": true,
+        "voice": true,
+        "pov": "off",
+        "combat": false,
+        "antiOmniscient": true,
+        "cot": "bolt",
+        "jailbreaks": {
+          "icebreaker": false,
+          "postHistory": false,
+          "geminiChad": false,
+          "geminiNsfw": false
+        }
+      },
+      "skills": {
+        "hqNpcGenesis": true,
+        "psychologyVadInstincts": false
+      }
+    },
+    {
+      "id": "complete-freaky",
+      "name": "Complete Assistant [Freaky]",
+      "family": "complete",
+      "description": "Full Complete preset with Assistant Mode ON, Freaky intensity, Cinematic Realism, Voice 2.0, BOLT CoT, and both companion skills active.",
+      "knobs": {
+        "assistantMode": true,
+        "intensity": "freaky",
+        "proseStyle": "cinematic",
+        "autonomy": "anti_parrot",
+        "outputLength": true,
+        "bannedWords": true,
+        "realisticNpcs": true,
+        "voice": true,
+        "pov": "off",
+        "combat": false,
+        "antiOmniscient": false,
+        "cot": "bolt",
+        "jailbreaks": {
+          "icebreaker": false,
+          "postHistory": false,
+          "geminiChad": false,
+          "geminiNsfw": false
+        }
+      },
+      "skills": {
+        "hqNpcGenesis": true,
+        "psychologyVadInstincts": true
+      }
+    }
+  ]
+}
