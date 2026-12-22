@@ -76,14 +76,16 @@ Flag as **`HIGH` (Source-Fidelity Violation)** any of these four offense classes
 
 ## 4. Audit Procedure
 
-1. Identify all changed or target user-facing files.
-2. When auditing the current working tree (and shell access is available), run deterministic Layer 1 scripts (read-only) to see baseline machine findings; when auditing a historical commit (`git show`) or files staged outside the tracked repo tree, skip them and record `SKIPPED`:
+1. Identify all changed or target user-facing files (for a commit SHA, inspect read-only via `git show <sha>:<path>`). If you already loaded this skill via `lookup_skill`, do not re-read `SKILL.md` via `view_file`.
+2. When auditing the current working tree (and shell access is available), run deterministic Layer 1 scripts (read-only) to see baseline machine findings; when auditing a historical commit (`git show`) or files staged outside the tracked repo tree, skip them, record `SKIPPED`, and do **not** spend steps reading `scripts/audit-*.mjs`:
    ```bash
    node scripts/audit-boundaries.mjs
    node scripts/audit-source-fidelity.mjs
    ```
 3. Read each target user-facing file in full (or every changed hunk + surrounding context).
 4. Open the relevant `<case-study>/docs/references/*.json` entries and `scripts/source-fidelity.manifest.json` to compare retained blocks directly against ground truth.
+   - **Exact diffing for long lists/blocks:** When comparing word lists (e.g., `<banned_vocabulary>`) or multi-sentence blocks and shell access is available, run a read-only one-liner (e.g., `node -e`) to compute exact missing/added items rather than eyeballing lists manually.
+   - **Stub/unregistered compilers:** Even if a candidate `configure.html` lives at a non-canonical path outside `source-fidelity.manifest.json`, still flag any `compilePrompt` that emits fabricated/placeholder mode text (e.g., `'Standard Mode'`) instead of verbatim source blocks as a Pillar 2 `HIGH` finding.
 5. Evaluate **Pillar 1** and **Pillar 2** semantically (catching paraphrased leaks, subtle fabrications, override bleed, or silent omissions that Layer 1 cannot detect).
 6. Emit the standardized report below.
 
