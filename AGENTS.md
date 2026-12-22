@@ -25,21 +25,27 @@ Always keep three concerns cleanly separated:
 
 ## 5. User-Facing vs. Internal Surface Boundary (Zero Internal Leakage)
 Strictly separate **User-Facing Surfaces** from **Internal Surfaces**:
-- **User-Facing Surfaces:** `*.html` (e.g., `configure.html`), `SKILL.md` files, `presets.json`, compiled `systemRole` outputs, and user-facing `README.md` / guides.
-- **Internal Surfaces:** `<case-study>/docs/adrs/*`, `<case-study>/docs/references/*`, `<case-study>/workspace/*`, `AGENTS.md`, `scripts/*`, `.github/*`, and Linear issues.
+- **User-Facing Surfaces:** `skills/**` (`*.html`, `SKILL.md`, `presets.json`, `assets/*`), compiled `systemRole` outputs, and user-facing `README.md` / guides.
+- **Internal Surfaces:** `<case-study>/docs/adrs/*`, `<case-study>/docs/references/*`, `<case-study>/workspace/*`, `AGENTS.md`, `scripts/*`, `.github/*`, `.agents/*`, and Linear issues.
 
 ### Authoring Rules (Non-Negotiable)
 - Never leak internal process artifacts into any User-Facing Surface — including visible UI copy, tooltips, HTML/JS/CSS comments, JSON keys or values, skill instructions, or compiled system prompts.
 - **Forbidden in User-Facing Surfaces:**
   - ADR numbers or links (`ADR 001`, `ADRs 001–015`, `docs/adrs/`).
-  - Issue-tracker IDs (`VAN-XX`, `P-VAN-XX`) or internal governance/workspace references (`AGENTS.md`, `docs/references/`, `workspace/`, `file://` local paths).
+  - Issue-tracker IDs (`VAN-XX`, `P-VAN-XX`) or internal governance/workspace references (`AGENTS.md`, `docs/references/`, `workspace/`, `.agents/`, `file://` local paths).
   - Case-study IDs (`ff-5.8`) and source-preset migration/pruning history in end-user deliverables (`*.html`, `SKILL.md`, `presets.json`, compiled prompts) — e.g., mentioning SillyTavern internals, dropped features, pruning rationale, or why a feature was removed/adapted. *(Note: the root `README.md` may describe the repository's high-level purpose of converting SillyTavern presets, but must still omit ADRs, ticket IDs, and internal pruning logs.)*
   - Internal metadata keys in `presets.json` (e.g., `sourceCaseStudy`, `adrRefs`, `prunedFrom`).
 - Describe every user-facing feature strictly in terms of **what it does for the end user today**, never how or why it was pruned or migrated during development.
 
-### Enforcement Model (PR-Only — No Dev-Agent Self-Audit Loops)
-- Routine boundary enforcement runs **externally on Pull Requests only** so interactive development agents do not burn primary quota or stall on self-audit loops:
-  1. **Layer 1 (Deterministic CI Gate):** `.github/workflows/audit-boundaries.yml` runs `scripts/audit-boundaries.mjs` on PRs touching user-facing files (forbidden-token scan + strict `presets.json` schema validation).
-  2. **Layer 2 (Semantic PR Review):** GitHub Copilot Code Review reads `.github/instructions/user-facing-boundary.instructions.md` (and `.github/copilot-instructions.md`) to catch paraphrased internal/migration leaks that deterministic checks miss.
-- **Dev agents MUST follow the authoring rules above as they write**, and MUST **not** run routine self-audit playbooks or redundant audit checks before commits unless explicitly asked to debug a failing PR check.
+### Enforcement Model (External PR CI + Dedicated Audit Subagent — No Primary Self-Audit Loops)
+- Routine boundary and source-fidelity checks MUST **not** be run as self-audit loops inside a primary development agent's own context window (to avoid quota burn and self-review bias):
+  1. **Layer 1 (Deterministic CI Gates):** `.github/workflows/audit-boundaries.yml` (`scripts/audit-boundaries.mjs`) and `.github/workflows/audit-source-fidelity.yml` (`scripts/audit-source-fidelity.mjs`) run automatically on Pull Requests.
+  2. **Layer 2 (Semantic Audit — Delegated Subagent / Portable Skill):** `.agents/skills/audit-silly-assistant/SKILL.md` defines the canonical harness-agnostic Layer 2 rubric (covering both surface boundaries and source fidelity). In Antigravity, delegate Layer 2 audits to the bundled read-only subagent **`.agents/agents/silly-assistant-auditor.md`** (`silly-assistant-auditor`) rather than self-auditing in the primary dev agent.
+
+## 6. Faithful Source Preservation & Zero Unsolicited Adaptation
+- **Verbatim-First Extraction:** Every retained prompt block and extracted skill derived from a reference preset under `<case-study>/docs/references/` MUST copy the original source text verbatim. Paraphrasing, summarizing, re-authoring, or silently censoring/weakening source wording (including banned word lists, adult/NSFW modes, jailbreaks, or behavioral rules) is strictly forbidden.
+- **Authorized Mechanical Sanitization Only:** Only explicitly authorized, strictly mechanical harness cleanups (such as stripping SillyTavern editor comments `{{//...}}`, `{{trim}}`, and unexecutable `{{setvar}}`/`{{getvar}}`/`{{roll}}` macros) are permitted, and each transform MUST be recorded in `scripts/source-fidelity.manifest.json`. Leave `{{user}}` verbatim unless explicitly authorized otherwise.
+- **Orthogonal Additive Overrides:** New capabilities (such as `Assistant Mode`) MUST be isolated in their own clearly demarcated additive block layered on top of untouched source blocks—never spliced into individual retained toggles or companion skills.
+- **Zero Unsolicited Invention:** Never invent unrequested modes, critique frameworks, rubrics, extra banned words, or fabricated examples inside retained preset blocks or skills without explicit user sign-off and an accepted ADR.
+
 
