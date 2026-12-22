@@ -1,6 +1,9 @@
 # ADR 015: Adapt `NPC Instincts + VAD Emotions` as an Optional Psychology & Brainstorming Lens Skill
 
-- **Status:** Accepted
+> [!NOTE]
+> **Superseded by [ADR 018](./018-verbatim-npc-instincts-vad-skill.md)**. Retained verbatim for historical provenance; the fabricated Assistant/Brainstorming human-factors & stakeholder critique layer is removed in favor of strict verbatim source extraction.
+
+- **Status:** Superseded by ADR 018
 - **Date:** 2026-12-21
 - **Refs:** VAN-68, P-VAN-21
 

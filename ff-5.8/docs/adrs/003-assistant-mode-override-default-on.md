@@ -1,6 +1,9 @@
 # ADR 003: Top-Precedence Assistant Mode Override (Default ON)
 
-- **Status:** Accepted
+> [!NOTE]
+> **Superseded by [ADR 017](./017-additive-only-assistant-mode-override.md)** (and [ADR 016](./016-verbatim-source-block-preservation.md)). Retained verbatim for historical provenance; inline mode-scoping mutations inside individual source blocks are replaced by a single orthogonal additive `<assistant_mode>` block.
+
+- **Status:** Superseded by ADR 017
 - **Date:** 2026-12-21
 - **Refs:** VAN-68, P-VAN-21
 

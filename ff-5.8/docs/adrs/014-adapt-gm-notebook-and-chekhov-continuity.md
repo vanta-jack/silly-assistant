@@ -1,6 +1,9 @@
 # ADR 014: Adapt `GM's Notebook` and Dice-Free `Chekhov's Gun` as a Continuity Scratchpad Skill
 
-- **Status:** Accepted
+> [!NOTE]
+> **Superseded by [ADR 019](./019-drop-gm-notebook-and-chekhov-defer-to-scripted-skills.md)**. Retained verbatim for historical provenance; `GM's Notebook` and `Chekhov's Gun` are dropped from the core prompt-only scope and deferred to scripted `ff5.8-*` skills (`VAN-71`).
+
+- **Status:** Superseded by ADR 019
 - **Date:** 2026-12-21
 - **Refs:** VAN-68, P-VAN-21
 

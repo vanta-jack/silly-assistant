@@ -1,6 +1,9 @@
 # ADR 012: Retain POV, Spectacle Combat, and Anti-Omniscient as Optional Toggles
 
-- **Status:** Accepted
+> [!NOTE]
+> **Superseded by [ADR 020](./020-verbatim-optional-prose-toggles.md)**. Retained verbatim for historical provenance; the unsolicited brainstorming adaptation clause for `Anti-Omniscient` is removed in favor of strict verbatim retention.
+
+- **Status:** Superseded by ADR 020
 - **Date:** 2026-12-21
 - **Refs:** VAN-68, P-VAN-21
 
