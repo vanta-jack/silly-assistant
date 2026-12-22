@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "allowedTransforms": [
+    "stripStComments",
+    "stripTrim",
+    "stripSetvar",
+    "stripGetvar",
+    "stripRoll",
+    "normalizeWhitespace"
+  ],
+  "sources": {
+    "complete": "ff-5.8/docs/references/Freaky Frankenstein 5.8 COMPLETE.json",
+    "micro": "ff-5.8/docs/references/Freaky Frankenstein 6 Micro+.json"
+  },
+  "configureHtml": "skills/ff5.8-configure/assets/configure.html",
+  "presetsJson": "skills/ff5.8-configure/assets/presets.json",
+  "skillFiles": {
+    "ff5.8-configure": "skills/ff5.8-configure/SKILL.md",
+    "ff5.8-hq-npc-genesis": "skills/ff5.8-hq-npc-genesis/SKILL.md",
+    "ff5.8-psychology-vad-instincts": "skills/ff5.8-psychology-vad-instincts/SKILL.md"
+  },
+  "standaloneSkillBlocks": [
+    {
+      "skillId": "ff5.8-hq-npc-genesis",
+      "targetFile": "skills/ff5.8-hq-npc-genesis/SKILL.md",
+      "source": "complete",
+      "identifier": "019f62e8-892f-701e-ba47-40b8c3ddd5e8",
+      "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"]
+    },
+    {
+      "skillId": "ff5.8-psychology-vad-instincts",
+      "targetFile": "skills/ff5.8-psychology-vad-instincts/SKILL.md",
+      "source": "complete",
+      "identifier": "019f62e8-892f-7016-a021-aa24f58271d6",
+      "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"]
+    }
+  ],
+  "configureBlocks": {
+    "complete": {
+      "main": { "identifier": "main", "transforms": ["stripStComments", "stripTrim", "stripSetvar", "normalizeWhitespace"] },
+      "prose_story": { "identifier": "d7bfe956-b315-4049-845d-ad4a6f9bfd28", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "prose_cinematic": { "identifier": "019f62e8-892f-7005-a3b1-4b59aaebebcd", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_3rd": { "identifier": "019f62e8-892f-7007-bb78-86fc2ab61efe", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_2nd": { "identifier": "019f62e8-892f-7008-bbb9-b6ebf9cdc0f5", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_1st": { "identifier": "019f62e8-892f-7009-a5c5-9a06eb0b6640", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_hybrid": { "identifier": "019f62e8-892f-700a-8e10-84695d624918", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "intensity_realism": { "identifier": "019f62e8-892f-700c-9795-53ecb3381d7d", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "intensity_freaky": { "identifier": "019f62e8-892f-700d-b070-4add983aeae1", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "intensity_realism_gemini": { "identifier": "47c0e521-ec25-46fe-9d3a-ac837c4e2fe6", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "intensity_freaky_gemini": { "identifier": "7cc8b8f0-7d38-4906-9981-287f46292a10", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "autonomy_anti_parrot": { "identifier": "019f62e8-892f-700f-93e0-640159f4d52a", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "autonomy_embellish": { "identifier": "019f62e8-892f-7010-bf59-e7b17fd4476f", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "output_length": { "identifier": "019f62e8-892f-7012-98b4-8de29f11aa1d", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "voice": { "identifier": "019f62e8-892f-7017-ae2e-44fbc7d29de7", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "anti_omniscient": { "identifier": "019f62e8-892f-7015-9be8-a0015ebd2c1d", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "realistic_npcs": { "identifier": "019f62e8-892f-7014-9d71-8bedfe4ac3ef", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "banned_words": { "identifier": "019f62e8-892f-7013-9e9b-13eae330f5a0", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "combat": { "identifier": "019f62e8-892f-701b-bab1-563021fd8b14", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "jb_icebreaker": { "identifier": "019f62e8-892f-701d-8f83-6d62af427132", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "cot_max": { "identifier": "019f62e8-892f-7032-b004-1869f8bc0782", "transforms": ["stripStComments", "stripTrim", "stripGetvar", "stripRoll", "normalizeWhitespace"] },
+      "cot_bolt": { "identifier": "634ecfec-1862-4ce0-821e-e31057acadfa", "transforms": ["stripStComments", "stripTrim", "stripGetvar", "stripRoll", "normalizeWhitespace"] },
+      "cot_opus_bolt": { "identifier": "cb117a78-6154-42d9-a34a-dbba0b98e868", "transforms": ["stripStComments", "stripTrim", "stripGetvar", "stripRoll", "normalizeWhitespace"] },
+      "jb_post_history": { "identifier": "jailbreak", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "jb_gemini_chad": { "identifier": "1eefef3f-cd33-4e7b-9300-34be5d8a3bd8", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] }
+    },
+    "micro": {
+      "main": { "identifier": "main", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "prose_story": { "identifier": "d7bfe956-b315-4049-845d-ad4a6f9bfd28", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "prose_cinematic": { "identifier": "019f62e8-892f-7005-a3b1-4b59aaebebcd", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_3rd": { "identifier": "019f62e8-892f-7007-bb78-86fc2ab61efe", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_2nd": { "identifier": "019f62e8-892f-7008-bbb9-b6ebf9cdc0f5", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_1st": { "identifier": "019f62e8-892f-7009-a5c5-9a06eb0b6640", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "pov_hybrid": { "identifier": "019f62e8-892f-700a-8e10-84695d624918", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "intensity_realism": { "identifier": "019f62e8-892f-700c-9795-53ecb3381d7d", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "intensity_freaky": { "identifier": "019f62e8-892f-700d-b070-4add983aeae1", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "autonomy_anti_parrot": { "identifier": "019f62e8-892f-700f-93e0-640159f4d52a", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "autonomy_embellish": { "identifier": "019f62e8-892f-7010-bf59-e7b17fd4476f", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "output_length": { "identifier": "019f62e8-892f-7012-98b4-8de29f11aa1d", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "voice": { "identifier": "019f62e8-892f-7017-ae2e-44fbc7d29de7", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "anti_omniscient": { "identifier": "019f62e8-892f-7015-9be8-a0015ebd2c1d", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "realistic_npcs": { "identifier": "019f62e8-892f-7014-9d71-8bedfe4ac3ef", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "banned_words": { "identifier": "019f62e8-892f-7013-9e9b-13eae330f5a0", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "combat": { "identifier": "019f62e8-892f-701b-bab1-563021fd8b14", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "jb_icebreaker": { "identifier": "019f62e8-892f-701d-8f83-6d62af427132", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "cot_micro_slow": { "identifier": "6d3d4517-a23c-4326-b519-274651ef7959", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "cot_micro_fast": { "identifier": "c72cc389-5ed2-4b34-aace-91fb8330c9de", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "jb_post_history": { "identifier": "jailbreak", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] },
+      "jb_gemini_chad": { "identifier": "56555a23-14ce-4312-9a13-40ae1275ac92", "transforms": ["stripStComments", "stripTrim", "normalizeWhitespace"] }
+    }
+  }
+}

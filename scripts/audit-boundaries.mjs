@@ -17,6 +17,7 @@ const REPO_ROOT = process.cwd();
 const IS_GITHUB_ACTIONS = process.env.GITHUB_ACTIONS === 'true';
 
 const IGNORED_DIRS = new Set([
+  '.agents',
   '.git',
   '.github',
   'node_modules',
@@ -28,6 +29,7 @@ const INTERNAL_PATH_SEGMENTS = [
   /(?:^|\/)docs\/adrs(?:\/|$)/i,
   /(?:^|\/)docs\/references(?:\/|$)/i,
   /(?:^|\/)workspace(?:\/|$)/i,
+  /(?:^|\/)\.agents(?:\/|$)/i,
   /(?:^|\/)\.github(?:\/|$)/i,
   /(?:^|\/)scripts(?:\/|$)/i,
 ];
