@@ -77,7 +77,7 @@ Flag as **`HIGH` (Source-Fidelity Violation)** any of these four offense classes
 ## 4. Audit Procedure
 
 1. Identify all changed or target user-facing files.
-2. Run deterministic Layer 1 scripts (read-only) if shell access is available, to see baseline machine findings:
+2. When auditing the current working tree (and shell access is available), run deterministic Layer 1 scripts (read-only) to see baseline machine findings; when auditing a historical commit (`git show`) or files staged outside the tracked repo tree, skip them and record `SKIPPED`:
    ```bash
    node scripts/audit-boundaries.mjs
    node scripts/audit-source-fidelity.mjs
